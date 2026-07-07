@@ -1,0 +1,425 @@
+/* chess */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+    background:#050505;
+}
+
+
+/* page */
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        radial-gradient(
+            circle,
+            #222,
+            #050505 80%
+        );
+}
+
+
+/* main */
+
+.portal{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+
+/* sidebar area */
+
+.sidebar{
+
+    position:absolute;
+
+    width:550px;
+    max-height:95vh;
+
+    overflow-y:auto;
+
+    opacity:0;
+
+    transform:scale(.95);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+
+    z-index:1;
+
+}
+
+
+/* visible sidebar */
+
+.portal.open .sidebar{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+
+/* door overlay */
+
+.door{
+
+    position:absolute;
+
+    width:430px;
+    height:700px;
+
+    z-index:5;
+
+    transform-origin:left center;
+
+    transition:
+        transform 1.8s cubic-bezier(.65,.05,.15,1);
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #4a2d15,
+            #76502b,
+            #8b5d30,
+            #533317
+        );
+
+
+    box-shadow:
+
+        0 0 50px rgba(0,0,0,.9),
+
+        inset 0 0 40px rgba(0,0,0,.6);
+}
+
+
+/* wood */
+
+.door::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+
+    background:
+
+        repeating-linear-gradient(
+            90deg,
+
+            rgba(255,255,255,.03) 0,
+            rgba(255,255,255,.03) 2px,
+
+            transparent 2px,
+            transparent 18px
+        );
+
+}
+
+
+/* frame */
+
+.frame{
+
+    position:absolute;
+
+    inset:15px;
+
+    border:5px solid #d7b56d;
+
+    border-radius:10px;
+
+
+    box-shadow:
+
+        inset 0 0 20px rgba(255,220,150,.2);
+
+}
+
+
+/* arch */
+
+.arch{
+
+    position:absolute;
+
+    width:200px;
+    height:260px;
+
+    left:50%;
+    top:90px;
+
+    transform:translateX(-50%);
+
+
+    border:
+
+        5px solid #e0c27c;
+
+
+    border-bottom:none;
+
+    border-radius:
+
+        200px 200px 0 0;
+
+}
+
+
+/* handle */
+
+.handle{
+
+    position:absolute;
+
+    right:45px;
+    top:50%;
+
+
+    width:22px;
+    height:22px;
+
+
+    border-radius:50%;
+
+
+    background:#e0b65d;
+
+
+    box-shadow:
+
+        0 0 15px rgba(255,220,120,.8),
+
+        inset 0 0 5px white;
+
+}
+
+
+/* title */
+
+.doorTitle{
+
+    position:absolute;
+
+    width:100%;
+
+    bottom:150px;
+
+
+    text-align:center;
+
+
+    color:#f6dda6;
+
+
+    font-size:28px;
+
+    letter-spacing:5px;
+
+
+    text-shadow:
+
+        0 0 15px rgba(255,210,120,.5);
+
+}
+
+
+/* subtitle */
+
+.doorSub{
+
+    position:absolute;
+
+    width:100%;
+
+    bottom:110px;
+
+
+    text-align:center;
+
+
+    color:#d6bc8a;
+
+
+    font-size:14px;
+
+    letter-spacing:3px;
+
+}
+
+
+/* button */
+
+.enter{
+
+    position:absolute;
+
+    bottom:45px;
+
+    left:50%;
+
+
+    transform:translateX(-50%);
+
+
+    padding:15px 45px;
+
+
+    border:none;
+
+    border-radius:30px;
+
+
+    background:#c89b4b;
+
+
+    color:white;
+
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+}
+
+
+.enter:hover{
+
+    background:#e3ba6b;
+
+
+    transform:
+
+        translateX(-50%)
+
+        scale(1.08);
+
+
+    box-shadow:
+
+        0 0 25px rgba(255,220,120,.7);
+
+}
+
+
+/* opening */
+
+.portal.open .door{
+
+    transform:
+
+        rotateY(-120deg);
+
+}
+
+
+/* light */
+
+.glow{
+
+    position:absolute;
+
+    inset:0;
+
+
+    z-index:2;
+
+
+    pointer-events:none;
+
+
+    opacity:0;
+
+
+    transition:1.5s;
+
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(45,247,93,.25),
+
+            transparent 60%
+
+        );
+
+}
+
+
+.portal.open .glow{
+
+    opacity:1;
+
+}
+
+
+/* mobile */
+
+@media(max-width:600px){
+
+    .door{
+
+        width:90vw;
+
+        height:90vh;
+
+    }
+
+
+    .sidebar{
+
+        width:95vw;
+
+    }
+
+}
